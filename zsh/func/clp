@@ -12,6 +12,9 @@
 # fresh session each time unless -r says to resume the existing one. In tmux,
 # tab marks several pull requests: the first one marked opens the same way,
 # and each of the others opens in a new tmux window. Bare `clr` runs this.
+# Every prompt also ends with a request to list the URLs of the related pull
+# requests whenever a review finishes or a pull request is opened or updated;
+# the examples here leave that sentence off. clr and clw add the same one.
 
 emulate -L zsh
 setopt pipe_fail
@@ -99,6 +102,7 @@ choice=$(eval "$list" | fzf $multi \
 local prefix=${(L)${CL_TICKET_PREFIX:-eng}}
 local -a row names requests dirs
 local line url repo number branch title ticket name request dir r
+local links='whenever you finish a review or open or update a pr, list the urls of the related prs'
 local MATCH MBEGIN MEND; local -a match mbegin mend
 for line in ${(f)choice}; do
   row=(${=line})
@@ -131,7 +135,7 @@ for line in ${(f)choice}; do
     done
   fi
 
-  names+=("$name") requests+=("$request") dirs+=("$dir")
+  names+=("$name") requests+=("$request; $links") dirs+=("$dir")
 done
 
 # Each pick after the first gets a window of its own. The first goes

@@ -46,6 +46,9 @@ A slug starts with what the session is for. `cl` doesn't enforce it.
 | `cc` | `claude --continue`: most recent session in this directory |
 | `cr [name]` | `claude --resume`: the session picker, or a named session; the window takes the session's name until claude exits |
 
+`clw`, `clr` and `clp` prompts also ask for the URLs of the related PRs
+whenever a review finishes or a PR is opened or updated.
+
 Inside Claude: `/rename <name>` names the current session, `/resume <name>`
 switches to another, `/branch` forks the conversation.
 

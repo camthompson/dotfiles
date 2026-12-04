@@ -9,6 +9,9 @@
 # starts the picker on every open issue, not only yours). In tmux the picker
 # takes several issues: the first opens here and each of the others in a new
 # window.
+# Every prompt also ends with a request to list the URLs of the related pull
+# requests whenever a review finishes or a pull request is opened or updated;
+# the examples here leave that sentence off. clr and clp add the same one.
 
 emulate -L zsh
 local -A opt
@@ -26,4 +29,5 @@ local MATCH MBEGIN MEND; local -a match mbegin mend
 if [[ ${(L)1} =~ "^((${prefix}|wrk|rvw)-)?([0-9]+)\$" ]]; then
   subject="$prefix-$match[3]" name="wrk-$match[3]"
 fi
-cl "${args[@]}" "$name" "what are the next steps for $subject?"
+local links='whenever you finish a review or open or update a pr, list the urls of the related prs'
+cl "${args[@]}" "$name" "what are the next steps for $subject? $links"
