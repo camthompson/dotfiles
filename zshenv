@@ -31,13 +31,16 @@ path=(
   $path
 )
 
-cdpath=(
-  $HOME
-  $HOME/src
-  $HOME/work
-)
+# Not for Claude Code: a mistyped or missing relative path would silently land
+# in another checkout.
+if [[ -z "$CLAUDECODE" ]]; then
+  cdpath=(
+    $HOME
+    $HOME/src
+    $HOME/work
+  )
+fi
 
-export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 export GLOW_STYLE="$HOME/.config/glow/catppuccin-mocha.json"
 
 [[ -s $HOME/.zshenv.local ]] && source $HOME/.zshenv.local

@@ -655,3 +655,11 @@ if command -v mise &> /dev/null; then
 fi
 
 . "$HOME/.local/bin/env"
+
+# Claude Code's Bash tool snapshots this shell. Give it bash-like globbing and
+# drop the interactive guards, which hang or silently do nothing without a TTY.
+# Must stay last so nothing above re-adds these.
+if [[ -n "$CLAUDECODE" ]]; then
+  setopt CLOBBER NO_NOMATCH
+  unalias cp mv rm f g 2>/dev/null
+fi

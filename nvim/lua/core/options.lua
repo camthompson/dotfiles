@@ -27,7 +27,7 @@ opt.foldtext = ""
 opt.formatoptions = "jcroqlnt"
 opt.gdefault = true -- Global search by default (user override)
 opt.grepformat = "%f:%l:%c:%m,%f"
-opt.grepprg = "rg --vimgrep --smart-case --hidden"
+opt.grepprg = "rg --vimgrep --smart-case --hidden --glob=!.git"
 opt.ignorecase = true
 opt.inccommand = "nosplit"
 opt.jumpoptions = "view"
